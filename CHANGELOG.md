@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.8] — 2026-12-18
+
+### Fixed
+
+- DSH 0.3.x prereleases are no longer skipped at startup. The three DSH peer ranges were declared as `>=0.1.5-rc.2 <0.3.0-0`, so DSH's compatibility check rejected `dsh-rules` on 0.3.0-rc.3 with `incompatible-version` before the plugin was mounted. The ranges are now `>=0.1.5-rc.2 <0.4.0-0`; the `-0` ceiling admits 0.3.x prereleases while still rejecting 0.4.0 and its prereleases.
+
+### Changed
+
+- Development pins track the harness this fix was verified against: `@deepseek-ai/dsh-llm`, `dsh-home-paths`, and `dsh-session` move to `0.3.0-rc.3`, with `@deepseek-ai/cordis` `^4.2.1` and `@deepseek-ai/schemastery` `^3.20.1`. The suite passes unchanged (51 tests): `boundContextSummary` / `createUserMessage` from `dsh-llm`, `dshHomeDisplay` / `resolveDshHome` from `dsh-home-paths`, and `Session.id` / `header` / `snapshotEvents()` are all still exported in 0.3.0-rc.3, so no runtime code needs to change.
+
 ## [0.1.7] — 2026-11-13
 
 ### Fixed
@@ -64,6 +74,8 @@ Initial release.
 - Per-session touched-path tracking (subagents included), resume-friendly snapshot restoration from the session log.
 - Versioned rule discovery and caching: edits to rule files take effect on the next agent step.
 - Standard DSH plugin bundle (`dsh.bundle` manifest with `cordis.patch.yml`) — installable via `dsh plugin --profile <name> add dsh-rules`.
+
+[0.1.8]: https://github.com/rj-jiangyichen/dsh-rules/releases/tag/v0.1.8
 
 [0.1.7]: https://github.com/rj-jiangyichen/dsh-rules/releases/tag/v0.1.7
 
